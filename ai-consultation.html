@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<div class="logo">
+    <img src="ayurpath.png" alt="AyurPath Logo">
+</div>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="consult-doctors.html">Doctors</a></li>
+<li><a href="ai-consultation.html">AI Guide</a></li>
+<li><a href="medicine-store.html">Store</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<section>
+
+<div class="card" style="max-width:600px; margin:auto;">
+<h2>AyurBot</h2>
+<p>Describe your symptoms</p>
+
+<div style="margin-top:20px; padding:15px; background:#081f14; border-radius:10px;">
+AI: Are you feeling low energy or digestion issues?
+</div>
+
+<input id="userInput" type="text" placeholder="Type symptoms...">
+<button class="btn" onclick="sendMessage()">Analyze</button>
+
+<div id="chatBox" style="margin-top:20px;"></div>
+
+<script>
+async function sendMessage() {
+    const input = document.getElementById("userInput").value;
+
+    const res = await fetch("http://localhost:3000/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: input })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("chatBox").innerHTML += `
+    <p><strong>You:</strong> ${input}</p>
+    <p><strong>AyurBot:</strong> ${data.reply}</p>
+`;
+}
+</script>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 AyurPath</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<div class="logo">
+    <img src="ayurpath.png" alt="AyurPath Logo">
+</div>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="consult-doctors.html">Doctors</a></li>
+<li><a href="ai-consultation.html">AI Guide</a></li>
+<li><a href="medicine-store.html">Store</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<section>
+
+<h2>Medicine Store</h2>
+
+<div class="grid-3">
+
+<div class="card">
+<img class="product-img" src="med5.png">
+<h3>Ashwagandha</h3>
+<p>₹999</p>
+<button class="btn" onclick="openPayment('Ashwagandha', 999)">Buy</button>
+</div>
+
+<div class="card">
+<img class="product-img" src="med2.png">
+<h3>Triphala</h3>
+<p>₹499</p>
+<button class="btn" onclick="openPayment('Triphala', 499)">Buy</button>
+</div>
+
+<div class="card">
+<img class="product-img" src="med3.png">
+<h3>Mahashankh Vati</h3>
+<p>₹999</p>
+<button class="btn" onclick="openPayment('Mahashankh Vati', 999)">Buy</button>
+</div>
+
+<div class="card">
+<img class="product-img" src="med4.png">
+<h3>Sitopaladi Churna</h3>
+<p>₹499</p>
+<button class="btn" onclick="openPayment('Sitopaladi Churna', 499)">Buy</button>
+</div>
+
+<div class="card">
+<img class="product-img" src="med5.png">
+<h3>Brahmi Oil</h3>
+<p>₹799</p>
+<button class="btn" onclick="openPayment('Brahmi Oil', 799)">Buy</button>
+</div>
+
+<div class="card">
+<img class="product-img" src="med6.png">
+<h3>Giloy Tablets</h3>
+<p>₹650</p>
+<button class="btn" onclick="openPayment('Giloy Tablets', 650)">Buy</button>
+</div>
+
+<div class="card">
+<img class="product-img" src="med7.png">
+<h3>Neem Capsules</h3>
+<p>₹550</p>
+<button class="btn" onclick="openPayment('Neem Capsules', 550)">Buy</button>
+</div>
+
+<div class="card">
+<img class="product-img" src="med8.png">
+<h3>Chyawanprash</h3>
+<p>₹899</p>
+<button class="btn" onclick="openPayment('Chyawanprash', 899)">Buy</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 AyurPath</p>
+</footer>
+
+<div id="paymentModal" class="modal">
+  <div class="checkout-card">
+
+    <span class="close" onclick="closePayment()">&times;</span>
+
+    <!-- HEADER -->
+    <div id="hide_after_pay">
+    <h2 id="checkout">Checkout</h2>
+
+    <!-- PRODUCT -->
+    <div class="product-box">
+        <p id="productName"></p>
+        <p id="productPrice"></p>
+    </div>
+
+    <!-- PAYMENT METHODS -->
+    <h4>Payment Method</h4>
+    <div class="payment-methods">
+        <div class="method active">💳 Card</div>
+        <div class="method">📱 UPI</div>
+        <div class="method">🏦 Net Banking</div>
+    </div>
+
+    <!-- CARD INPUTS -->
+    <div class="card-inputs">
+        <input type="text" placeholder="Card Number">
+        <div class="row">
+            <input type="text" placeholder="MM/YY">
+            <input type="text" placeholder="CVV">
+        </div>
+    </div>
+
+    <!-- BUTTON -->
+    <button class="pay-btn btn" onclick="completePayment()">Pay Now</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="successMessage" class="success-box">
+        <img src="tick.png">
+        <h3>Payment Successful</h3>
+        <p>Your order has been placed.</p>
+        <button onclick="closePayment()" class="pay-btn btn">Done</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openPayment(name, price) {
+    document.getElementById("paymentModal").style.display = "flex";
+
+    document.getElementById("productName").innerText = name;
+    document.getElementById("productPrice").innerText = "₹" + price;
+
+    // reset UI
+    document.querySelector(".success-box").style.display = "none";
+}
+
+function closePayment() {
+    document.getElementById("paymentModal").style.display = "none";
+}
+
+function completePayment() {
+    document.querySelector(".success-box").style.display = "block";
+    document.getElementById("hide_after_pay").style.display = "none";
+}
+</script>
+
+
+</body>
+</html>

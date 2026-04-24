@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctors</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<div class="logo">
+    <img src="ayurpath.png" alt="AyurPath Logo">
+</div>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="consult-doctors.html">Doctors</a></li>
+<li><a href="ai-consultation.html">AI Guide</a></li>
+<li><a href="medicine-store.html">Store</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<div class="video_call" id="video_call" onclick="closeImage()">
+    <img src="video_call.png">
+    <button>✖</button>
+</div>
+
+<section>
+<h2>Consult Experts</h2>
+
+<div class="grid-3">
+
+<div class="card">
+<img class="doctor-img" src="doc1.png">
+<h3>Dr. Ananya Sharma</h3>
+<p>Skin Specialist</p>
+<p>8+ Years</p>
+<p>⭐ 4.8</p>
+<button class="btn" onclick="openImage()">Consult</button>
+</div>
+
+<div class="card">
+<img class="doctor-img" src="doc2.png">
+<h3>Dr. Raj Mehta</h3>
+<p>Digestive Expert</p>
+<p>10+ Years</p>
+<p>⭐ 4.7</p>
+<button class="btn" onclick="openImage()">Consult</button>
+</div>
+
+<div class="card">
+<img class="doctor-img" src="doc3.png">
+<h3>Dr. Kavya Iyer</h3>
+<p>Stress Specialist</p>
+<p>6+ Years</p>
+<p>⭐ 4.9</p>
+<button class="btn" onclick="openImage()">Consult</button>
+</div>
+
+<div class="card">
+<img class="doctor-img" src="doc4.png">
+<h3>Dr. Arjun Nair</h3>
+<p>Joint & Pain Specialist</p>
+<p>9+ Years</p>
+<p>⭐ 4.6</p>
+<button class="btn" onclick="openImage()">Consult</button>
+</div>
+
+<div class="card">
+<img class="doctor-img" src="doc5.png">
+<h3>Dr. Rajat Kapoor</h3>
+<p>Hair & Scalp Specialist</p>
+<p>7+ Years</p>
+<p>⭐ 4.8</p>
+<button class="btn" onclick="openImage()">Consult</button>
+</div>
+
+<div class="card">
+<img class="doctor-img" src="doc6.png">
+<h3>Dr. Rohan Das</h3>
+<p>General Ayurveda</p>
+<p>5+ Years</p>
+<p>⭐ 4.5</p>
+<button class="btn" onclick="openImage()">Consult</button>
+</div>
+
+<div class="card">
+<img class="doctor-img" src="doc7.png">
+<h3>Dr. Neha Verma</h3>
+<p>Women’s Health</p>
+<p>8+ Years</p>
+<p>⭐ 4.7</p>
+<button class="btn" onclick="openImage()">Consult</button>
+</div>
+
+<div class="card">
+<img class="doctor-img" src="doc8.png">
+<h3>Dr. Vikram Singh</h3>
+<p>Immunity & Lifestyle</p>
+<p>11+ Years</p>
+<p>⭐ 4.9</p>
+<button class="btn" onclick="openImage()">Consult</button>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 AyurPath</p>
+</footer>
+
+<script>
+function openImage() {
+    document.getElementById("video_call").style.display = "flex";
+}
+function closeImage() {
+    document.getElementById("video_call").style.display = "none";
+}
+</script>
+
+</body>
+</html>
